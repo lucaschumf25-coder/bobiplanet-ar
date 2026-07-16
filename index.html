@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111">
+<title>啵比星球 2D AR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <video id="camera" autoplay muted playsinline></video>
+  <canvas id="capture" hidden></canvas>
+
+  <section id="start" class="overlay">
+    <div class="card">
+      <h1>啵比星球 2D AR</h1>
+      <p>開啟相機後，啵比會出現在畫面中。可以拖曳、縮放、播放動畫並拍照。</p>
+      <button id="startBtn">開啟相機</button>
+      <button id="demoBtn" class="secondary">展示模式</button>
+    </div>
+  </section>
+
+  <section id="stage" class="hidden">
+    <div id="tip">拖曳啵比移動・雙指縮放</div>
+    <div id="character">
+      <img id="sprite" src="assets/animations/idle/001.png" alt="啵比">
+      <div id="bubble">嗨！歡迎來到啵比星球！</div>
+    </div>
+    <nav>
+      <button data-act="idle">😊<span>待機</span></button>
+      <button data-act="wave">👋<span>揮手</span></button>
+      <button data-act="heart">❤️<span>愛心</span></button>
+      <button data-act="jump">✨<span>跳躍</span></button>
+      <button data-act="photo" class="primary">📷<span>拍照</span></button>
+    </nav>
+  </section>
+
+  <div id="countdown" class="hidden"></div>
+
+  <section id="result" class="overlay hidden">
+    <div class="result-card">
+      <img id="photoResult" alt="AR 合照">
+      <a id="downloadBtn" download="啵比星球-2D-AR合照.png">儲存照片</a>
+      <button id="againBtn">再拍一次</button>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
